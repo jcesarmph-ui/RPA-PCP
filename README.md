@@ -1,136 +1,142 @@
+<p align="center">
+  <b>🌐 Choose your language · Escolha o idioma</b><br/><br/>
+  <img src="https://img.shields.io/badge/✓_English-current-1F6FEB?style=for-the-badge" alt="English (current)"/>
+  <a href="README.pt-BR.md"><img src="https://img.shields.io/badge/Português-clique_para_ler_→-2EA043?style=for-the-badge" alt="Ler em português"/></a>
+</p>
+
 <div align="center">
 
-# 🏭 RPA — Automação do Plano de Corte
+# 🏭 RPA — Cutting Plan Automation
 
 ![Power Automate](https://img.shields.io/badge/Power_Automate_Desktop-0066FF?style=for-the-badge&logo=powerautomate&logoColor=white)
-![RPA](https://img.shields.io/badge/RPA-Robô_de_tela-8A2BE2?style=for-the-badge)
+![RPA](https://img.shields.io/badge/RPA-Screen_robot-8A2BE2?style=for-the-badge)
 ![n8n](https://img.shields.io/badge/n8n-EA4B71?style=for-the-badge&logo=n8n&logoColor=white)
 ![PowerShell](https://img.shields.io/badge/PowerShell-5391FE?style=for-the-badge&logo=powershell&logoColor=white)
 ![Claude Code](https://img.shields.io/badge/Claude_Code-D97757?style=for-the-badge&logo=anthropic&logoColor=white)
-![Status](https://img.shields.io/badge/status-em_estudo-FFD54F?style=for-the-badge)
+![Status](https://img.shields.io/badge/status-under_study-FFD54F?style=for-the-badge)
 
-**Robôs que leem o plano de corte em PDF, organizam todas as informações e — o objetivo —
-digitam no ERP para gerar a ordem de fabricação sozinhos.**
+**Robots that read the cutting plan PDF, organize all of its information and — the goal —
+type it into the ERP to generate the production order on their own.**
 
 </div>
 
 ---
 
-## 🧭 Navegação
+## 🧭 Navigation
 
-- [🎯 Visão Geral](#-visão-geral)
-- [⚙️ O que já funciona](#️-o-que-já-funciona)
-- [🤖 Como o robô lê o plano](#-como-o-robô-lê-o-plano)
-- [🏗️ Arquitetura planejada](#️-arquitetura-planejada)
-- [🧰 Tecnologias](#-tecnologias)
-- [🗺️ Roteiro](#️-roteiro)
-- [📁 Estrutura do repositório](#-estrutura-do-repositório)
+- [🎯 Overview](#-overview)
+- [⚙️ What already works](#-what-already-works)
+- [🤖 How the robot reads the plan](#-how-the-robot-reads-the-plan)
+- [🏗️ Planned architecture](#-planned-architecture)
+- [🧰 Technologies](#-technologies)
+- [🗺️ Roadmap](#-roadmap)
+- [📁 Repository structure](#-repository-structure)
 
 ---
 
-## 🎯 Visão Geral
+## 🎯 Overview
 
-| ❌ Problema | 💡 Solução | ✅ Resultado esperado |
+| ❌ Problem | 💡 Solution | ✅ Expected result |
 |---|---|---|
-| O plano de corte chega em PDF e é **redigitado à mão** no ERP para gerar a OF | Um robô (RPA) **lê o PDF** e **preenche a tela do ERP** | Fim da digitação dupla, menos erro, OF criada em minutos |
-| Ninguém vê de uma vez **o status de cada plano** × data de entrega | Cada plano lido vira registro com status (gerou OF? cortou? pesou?) | Painel 🔴 atrasado / 🟡 em risco / 🟢 em dia |
-| Avisos e cobranças dependem de **alguém lembrar** | Fluxos automáticos mandam e-mail/Teams | O que dependia de memória passa a acontecer sozinho, com registro (ISO 9001 / IATF) |
+| The cutting plan arrives as a PDF and is **retyped by hand** into the ERP to generate the production order (OF) | A robot (RPA) **reads the PDF** and **fills in the ERP screen** | No more double typing, fewer errors, OF created in minutes |
+| Nobody sees at a glance **the status of each plan** × delivery date | Each plan read becomes a record with a status (OF generated? cut? weighed?) | Dashboard 🔴 late / 🟡 at risk / 🟢 on time |
+| Alerts and follow-ups depend on **someone remembering** | Automated flows send email/Teams messages | What used to depend on memory now happens on its own, with a record (ISO 9001 / IATF) |
 
 ```mermaid
 mindmap
-  root((RPA do plano de corte))
-    Entrada
-      Plano de corte em PDF
-      E-mail do Outlook
-    Leitura
-      Extrair texto do PDF
-      Todos os campos do plano
-      Planilha dos planos lidos
-    RPA no ERP
-      Abrir a tela de OF
-      Preencher campos
-      Ler o número da OF
-    Avisos
-      E-mail diário de prazos
-      Conferência humana
-    Visão
-      Painel de status
+  root((Cutting plan RPA))
+    Input
+      Cutting plan PDF
+      Outlook email
+    Reading
+      Extract text from the PDF
+      All plan fields
+      Spreadsheet of plans read
+    RPA in the ERP
+      Open the OF screen
+      Fill in fields
+      Read the OF number
+    Alerts
+      Daily deadline email
+      Human review
+    Visibility
+      Status dashboard
       Power BI
 ```
 
 ---
 
-## ⚙️ O que já funciona
+## ⚙️ What already works
 
-- [x] **Robô no Power Automate Desktop** lê todos os PDFs de uma pasta, extrai o texto e grava
-      **todos os campos** do plano numa planilha (uma linha por corte).
-- [x] **Treino de RPA** (Calculadora do Windows): abrir o programa, clicar, **ler a tela**,
-      limpar o dado, mostrar e fechar — a mesma receita que vai para o ERP.
-- [x] **Teste no n8n**: o fluxo dispara sozinho quando um PDF cai numa pasta vigiada e extrai os
-      dados do plano.
-- [x] **Análise da tela de OF do ERP**: os campos batem com o que o plano traz — dá para o robô
-      preencher.
+- [x] **Power Automate Desktop robot** reads all PDFs in a folder, extracts the text and writes
+      **all the fields** of the plan to a spreadsheet (one row per cut).
+- [x] **RPA training** (Windows Calculator): open the program, click, **read the screen**,
+      clean the data, display it and close — the same recipe that will go to the ERP.
+- [x] **n8n test**: the flow triggers on its own when a PDF lands in a watched folder and extracts
+      the plan data.
+- [x] **Analysis of the ERP's OF screen**: the fields match what the plan carries — the robot
+      can fill them in.
 
 <details>
-<summary>📋 Campos extraídos do plano de corte</summary>
+<summary>📋 Fields extracted from the cutting plan</summary>
 
-| Do plano | De cada corte | Totais |
+| From the plan | From each cut | Totals |
 |---|---|---|
-| data, material, espessura, largura da bobina, bobina, lote, OV-Benef, peso da bobina | código, largura, descrição, espessura ± tolerância, largura ± tolerância, qtd. de rolos, %, peso líquido, entregas (data e quantidade) | cortes (mm e kg), sobra (mm e kg), aproveitamento, observações |
+| date, material, thickness, coil width, coil, lot, OV-Benef, coil weight | code, width, description, thickness ± tolerance, width ± tolerance, number of rolls, %, net weight, deliveries (date and quantity) | cuts (mm and kg), scrap (mm and kg), yield, notes |
 
 </details>
 
 ---
 
-## 🤖 Como o robô lê o plano
+## 🤖 How the robot reads the plan
 
 ```mermaid
 flowchart LR
-    A[📂 PDF na pasta<br/>entrada] --> B[📄 Extrair texto<br/>de PDF]
-    B --> C[⚙️ Script PowerShell<br/>regras de busca]
-    C --> D[📊 planos_lidos.csv<br/>uma linha por corte]
-    D -. próximo .-> E[🖱️ RPA preenche<br/>a tela de OF]
-    E -. próximo .-> F[📧 Aviso para<br/>conferência]
+    A[📂 PDF in the<br/>input folder] --> B[📄 Extract text<br/>from PDF]
+    B --> C[⚙️ PowerShell script<br/>search rules]
+    C --> D[📊 planos_lidos.csv<br/>one row per cut]
+    D -. next .-> E[🖱️ RPA fills in<br/>the OF screen]
+    E -. next .-> F[📧 Notice for<br/>review]
 ```
 
-1. O PDF é transformado em texto e as quebras de linha são juntadas.
-2. **Expressões regulares** acham cada informação pelo rótulo vizinho (ex.: o lote vem logo depois
-   do código da bobina) e cada linha de corte pelo padrão *código · largura · descrição · rolos ·
-   % · peso líquido · entregas*.
-3. Se o PDF não for do modelo conhecido, o robô grava um aviso **"modelo não reconhecido"** em vez
-   de inventar dados.
+1. The PDF is turned into text and the line breaks are joined.
+2. **Regular expressions** find each piece of information by its neighboring label (e.g. the lot
+   comes right after the coil code) and each cut line by the pattern *code · width · description ·
+   rolls · % · net weight · deliveries*.
+3. If the PDF is not the known template, the robot records a **"template not recognized"** notice
+   instead of making up data.
 
 <details>
-<summary>🧩 Detalhes que apareceram no caminho</summary>
+<summary>🧩 Details that came up along the way</summary>
 
-- No Power Automate, tudo entre `%…%` é variável — o símbolo de porcentagem das regras foi escrito
-  como `\x25` para não confundir.
-- No Windows 11 o `calc.exe` abre outro programa e se fecha: o robô não pode "esperar o
-  aplicativo carregar", e sim esperar a janela.
-- No n8n, o vigia de pasta precisa de **polling** no Windows (o arquivo recém-copiado fica
-  trancado por um instante e o vigia rápido desiste).
-- Texto vazio no Power Automate se escreve `%''%`.
+- In Power Automate, everything between `%…%` is a variable — the percent sign in the rules was
+  written as `\x25` to avoid confusion.
+- On Windows 11, `calc.exe` opens another program and closes itself: the robot cannot "wait for
+  the application to load", it has to wait for the window.
+- In n8n, the folder watcher needs **polling** on Windows (a freshly copied file is locked for a
+  moment and the fast watcher gives up).
+- Empty text in Power Automate is written as `%''%`.
 
 </details>
 
 ---
 
-## 🏗️ Arquitetura planejada
+## 🏗️ Planned architecture
 
 ```mermaid
 flowchart TB
-    subgraph Entrada
-        E1[📧 Plano por e-mail]
-        E2[📂 Pasta de planos]
+    subgraph Input
+        E1[📧 Plan by email]
+        E2[📂 Plans folder]
     end
-    subgraph Robô[Power Automate Desktop]
-        R1[Ler PDF] --> R2[Extrair campos]
-        R2 --> R3[RPA na tela de OF do ERP]
+    subgraph Robot[Power Automate Desktop]
+        R1[Read PDF] --> R2[Extract fields]
+        R2 --> R3[RPA on the ERP OF screen]
     end
-    subgraph Saída
-        S1[📊 Planilha / banco dos planos]
-        S2[📧 Resumo para conferência]
-        S3[📈 Painel de status × entrega]
+    subgraph Output
+        S1[📊 Spreadsheet / database of plans]
+        S2[📧 Summary for review]
+        S3[📈 Status × delivery dashboard]
     end
     E1 --> R1
     E2 --> R1
@@ -139,60 +145,60 @@ flowchart TB
     S1 --> S3
 ```
 
-| Camada | Plano |
+| Layer | Plan |
 |---|---|
-| **Entrada** | plano em PDF pelo Outlook → salvo na pasta de entrada |
-| **Dados do ERP** | exportação do ERP, se existir; senão RPA para conferir OF e pesagem |
-| **Chão de fábrica** | Power Apps no celular/tablet: apontar corte e pesagem |
-| **Avisos** | e-mail diário com planos atrasados e em risco |
-| **Visão** | Power BI com o status de cada plano × data de entrega |
+| **Input** | plan as a PDF via Outlook → saved to the input folder |
+| **ERP data** | ERP export, if available; otherwise RPA to check the OF and weighing |
+| **Shop floor** | Power Apps on mobile/tablet: record cutting and weighing |
+| **Alerts** | daily email with late and at-risk plans |
+| **Visibility** | Power BI with the status of each plan × delivery date |
 
 ---
 
-## 🧰 Tecnologias
+## 🧰 Technologies
 
-| Tecnologia | Aplicação no projeto |
+| Technology | Application in the project |
 |---|---|
-| **Power Automate Desktop** | fluxo principal: ler PDFs, chamar o script, RPA na tela do ERP |
-| **PowerShell** | regras de leitura do plano e gravação da planilha |
-| **Expressões regulares** | achar cada campo no texto do PDF |
-| **n8n** | primeiro teste: pasta vigiada → PDF → dados |
-| **Microsoft Entra** | registro de aplicativo para o e-mail (aguardando liberação) |
-| **UiPath** (estudo) | RPA líder de mercado, estudado em paralelo |
-| **Claude Code** | par de programação: guia passo a passo, scripts e testes |
+| **Power Automate Desktop** | main flow: read PDFs, call the script, RPA on the ERP screen |
+| **PowerShell** | plan reading rules and spreadsheet writing |
+| **Regular expressions** | find each field in the PDF text |
+| **n8n** | first test: watched folder → PDF → data |
+| **Microsoft Entra** | app registration for email (awaiting approval) |
+| **UiPath** (study) | market-leading RPA, studied in parallel |
+| **Claude Code** | programming partner: step-by-step guidance, scripts and tests |
 
 ---
 
-## 🗺️ Roteiro
+## 🗺️ Roadmap
 
-- [x] Teste no n8n: pasta vigiada → PDF → dados
-- [x] Power Automate Desktop: ler PDFs e gravar todos os campos numa planilha
-- [x] Primeiro RPA (Calculadora): abrir, clicar, ler a tela, fechar
-- [ ] RPA num formulário de demonstração com os dados da planilha
-- [ ] Mover os PDFs lidos para a pasta `lidos`
-- [ ] E-mail de resumo pelo Outlook
-- [ ] De-para dos campos do ERP (produto, referência, cliente…)
-- [ ] RPA na tela de OF do ERP — primeiro só preenchendo, com conferência humana
-- [ ] Status dos planos × data de entrega (🔴 🟡 🟢)
-- [ ] Painel no Power BI
+- [x] n8n test: watched folder → PDF → data
+- [x] Power Automate Desktop: read PDFs and write all fields to a spreadsheet
+- [x] First RPA (Calculator): open, click, read the screen, close
+- [ ] RPA on a demo form with the data from the spreadsheet
+- [ ] Move the PDFs already read to the `lidos` folder
+- [ ] Summary email through Outlook
+- [ ] Mapping of the ERP fields (product, reference, customer…)
+- [ ] RPA on the ERP OF screen — at first only filling in, with human review
+- [ ] Plan status × delivery date (🔴 🟡 🟢)
+- [ ] Power BI dashboard
 
 ---
 
-## 📁 Estrutura do repositório
+## 📁 Repository structure
 
 ```
 RPA/
 ├── README.md
-├── docs/decisoes/          # registros de decisão (ADR)
-├── power-automate/         # fluxos do Power Automate Desktop (texto copiado do editor)
-├── robo/ler_plano.ps1      # regras de leitura do plano, chamado pelo Power Automate
-└── n8n/                    # teste no n8n: fluxo exportado e código do nó
+├── docs/decisoes/          # decision records (ADR)
+├── power-automate/         # Power Automate Desktop flows (text copied from the editor)
+├── robo/ler_plano.ps1      # plan reading rules, called by Power Automate
+└── n8n/                    # n8n test: exported flow and node code
 ```
 
 ---
 
 <div align="center">
 
-**O que hoje depende de alguém copiar, colar e lembrar, o robô passa a fazer sozinho — com registro.**
+**What today depends on someone copying, pasting and remembering, the robot will do on its own — with a record.**
 
 </div>
