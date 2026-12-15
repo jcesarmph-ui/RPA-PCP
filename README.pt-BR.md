@@ -6,7 +6,12 @@
 
 <div align="center">
 
-# 🏭 RPA — Automação do Plano de Corte
+<img width="100%" src="docs/img/rp_pt_hero.svg" alt="Automação do Plano de Corte"/>
+
+<p align="center">
+  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=19&pause=1200&color=58A6FF&center=true&vCenter=true&width=820&lines=Do+PDF+do+plano+%C3%A0+OF+sem+redigitar%3BLeitura+de+todos+os+campos+do+plano%3BRPA+preenchendo+a+tela+do+ERP%3BAlertas+de+prazo+autom%C3%A1ticos" alt=""/>
+</p>
+
 
 ![Power Automate](https://img.shields.io/badge/Power_Automate_Desktop-0066FF?style=for-the-badge&logo=powerautomate&logoColor=white)
 ![RPA](https://img.shields.io/badge/RPA-Robô_de_tela-8A2BE2?style=for-the-badge)
@@ -34,6 +39,8 @@ digitam no ERP para gerar a ordem de fabricação sozinhos.**
 
 ---
 
+<img width="100%" src="docs/img/rp_pt_sec_1.svg" alt=""/>
+
 ## 🎯 Visão Geral
 
 | ❌ Problema | 💡 Solução | ✅ Resultado esperado |
@@ -43,6 +50,7 @@ digitam no ERP para gerar a ordem de fabricação sozinhos.**
 | Avisos e cobranças dependem de **alguém lembrar** | Fluxos automáticos mandam e-mail/Teams | O que dependia de memória passa a acontecer sozinho, com registro (ISO 9001 / IATF) |
 
 ```mermaid
+%%{init: {'theme':'base','themeVariables':{'primaryColor':'#1f6feb','primaryTextColor':'#ffffff','primaryBorderColor':'#ffffff','lineColor':'#d4a373','secondaryColor':'#8957e5','tertiaryColor':'#2ea043','fontSize':'15px','cScale0':'#1f6feb','cScale1':'#8957e5','cScale2':'#2ea043','cScale3':'#db2777','cScale4':'#0ea5a5','cScale5':'#f59e0b','cScale6':'#ef4444','cScale7':'#64748b','cScaleLabel0':'#fff','cScaleLabel1':'#fff','cScaleLabel2':'#fff','cScaleLabel3':'#fff','cScaleLabel4':'#fff','cScaleLabel5':'#fff','cScaleLabel6':'#fff','cScaleLabel7':'#fff'}}}%%
 mindmap
   root((RPA do plano de corte))
     Entrada
@@ -66,6 +74,8 @@ mindmap
 
 ---
 
+<img width="100%" src="docs/img/rp_pt_sec_2.svg" alt=""/>
+
 ## ⚙️ O que já funciona
 
 - [x] **Robô no Power Automate Desktop** lê todos os PDFs de uma pasta, extrai o texto e grava
@@ -88,15 +98,32 @@ mindmap
 
 ---
 
+<img width="100%" src="docs/img/rp_pt_sec_3.svg" alt=""/>
+
 ## 🤖 Como o robô lê o plano
 
 ```mermaid
+%%{init: {'theme':'base','themeVariables':{'primaryColor':'#1f6feb','primaryTextColor':'#ffffff','primaryBorderColor':'#ffffff','lineColor':'#d4a373','secondaryColor':'#8957e5','tertiaryColor':'#2ea043','fontSize':'15px','cScale0':'#1f6feb','cScale1':'#8957e5','cScale2':'#2ea043','cScale3':'#db2777','cScale4':'#0ea5a5','cScale5':'#f59e0b','cScale6':'#ef4444','cScale7':'#64748b','cScaleLabel0':'#fff','cScaleLabel1':'#fff','cScaleLabel2':'#fff','cScaleLabel3':'#fff','cScaleLabel4':'#fff','cScaleLabel5':'#fff','cScaleLabel6':'#fff','cScaleLabel7':'#fff'}}}%%
 flowchart LR
     A[📂 PDF na pasta<br/>entrada] --> B[📄 Extrair texto<br/>de PDF]
     B --> C[⚙️ Script PowerShell<br/>regras de busca]
     C --> D[📊 planos_lidos.csv<br/>uma linha por corte]
     D -. próximo .-> E[🖱️ RPA preenche<br/>a tela de OF]
     E -. próximo .-> F[📧 Aviso para<br/>conferência]
+    classDef cor0 fill:#1f6feb,stroke:#ffffff,stroke-width:1.5px,color:#ffffff
+    classDef cor1 fill:#8957e5,stroke:#ffffff,stroke-width:1.5px,color:#ffffff
+    classDef cor2 fill:#2ea043,stroke:#ffffff,stroke-width:1.5px,color:#ffffff
+    classDef cor3 fill:#db2777,stroke:#ffffff,stroke-width:1.5px,color:#ffffff
+    classDef cor4 fill:#0ea5a5,stroke:#ffffff,stroke-width:1.5px,color:#ffffff
+    classDef cor5 fill:#f59e0b,stroke:#ffffff,stroke-width:1.5px,color:#ffffff
+    classDef cor6 fill:#ef4444,stroke:#ffffff,stroke-width:1.5px,color:#ffffff
+    classDef cor7 fill:#64748b,stroke:#ffffff,stroke-width:1.5px,color:#ffffff
+    class A cor0
+    class B cor1
+    class C cor2
+    class D cor3
+    class E cor4
+    class F cor5
 ```
 
 1. O PDF é transformado em texto e as quebras de linha são juntadas.
@@ -121,9 +148,12 @@ flowchart LR
 
 ---
 
+<img width="100%" src="docs/img/rp_pt_sec_4.svg" alt=""/>
+
 ## 🏗️ Arquitetura planejada
 
 ```mermaid
+%%{init: {'theme':'base','themeVariables':{'primaryColor':'#1f6feb','primaryTextColor':'#ffffff','primaryBorderColor':'#ffffff','lineColor':'#d4a373','secondaryColor':'#8957e5','tertiaryColor':'#2ea043','fontSize':'15px','cScale0':'#1f6feb','cScale1':'#8957e5','cScale2':'#2ea043','cScale3':'#db2777','cScale4':'#0ea5a5','cScale5':'#f59e0b','cScale6':'#ef4444','cScale7':'#64748b','cScaleLabel0':'#fff','cScaleLabel1':'#fff','cScaleLabel2':'#fff','cScaleLabel3':'#fff','cScaleLabel4':'#fff','cScaleLabel5':'#fff','cScaleLabel6':'#fff','cScaleLabel7':'#fff'}}}%%
 flowchart TB
     subgraph Entrada
         E1[📧 Plano por e-mail]
@@ -143,6 +173,22 @@ flowchart TB
     R2 --> S1
     R3 --> S2
     S1 --> S3
+    classDef cor0 fill:#1f6feb,stroke:#ffffff,stroke-width:1.5px,color:#ffffff
+    classDef cor1 fill:#8957e5,stroke:#ffffff,stroke-width:1.5px,color:#ffffff
+    classDef cor2 fill:#2ea043,stroke:#ffffff,stroke-width:1.5px,color:#ffffff
+    classDef cor3 fill:#db2777,stroke:#ffffff,stroke-width:1.5px,color:#ffffff
+    classDef cor4 fill:#0ea5a5,stroke:#ffffff,stroke-width:1.5px,color:#ffffff
+    classDef cor5 fill:#f59e0b,stroke:#ffffff,stroke-width:1.5px,color:#ffffff
+    classDef cor6 fill:#ef4444,stroke:#ffffff,stroke-width:1.5px,color:#ffffff
+    classDef cor7 fill:#64748b,stroke:#ffffff,stroke-width:1.5px,color:#ffffff
+    class E1 cor0
+    class E2 cor1
+    class R1 cor2
+    class R2 cor3
+    class R3 cor4
+    class S1 cor5
+    class S2 cor6
+    class S3 cor7
 ```
 
 | Camada | Plano |
@@ -154,6 +200,8 @@ flowchart TB
 | **Visão** | Power BI com o status de cada plano × data de entrega |
 
 ---
+
+<img width="100%" src="docs/img/rp_pt_sec_5.svg" alt=""/>
 
 ## 🧰 Tecnologias
 
@@ -169,6 +217,8 @@ flowchart TB
 
 ---
 
+<img width="100%" src="docs/img/rp_pt_sec_6.svg" alt=""/>
+
 ## 🗺️ Roteiro
 
 - [x] Teste no n8n: pasta vigiada → PDF → dados
@@ -183,6 +233,8 @@ flowchart TB
 - [ ] Painel no Power BI
 
 ---
+
+<img width="100%" src="docs/img/rp_pt_sec_7.svg" alt=""/>
 
 ## 📁 Estrutura do repositório
 
@@ -202,3 +254,7 @@ RPA/
 **O que hoje depende de alguém copiar, colar e lembrar, o robô passa a fazer sozinho — com registro.**
 
 </div>
+
+<p align="center">
+  <img width="100%" src="docs/img/rp_rodape.svg" alt=""/>
+</p>
