@@ -49,28 +49,9 @@ type it into the ERP to generate the production order on their own.**
 | Nobody sees at a glance **the status of each plan** × delivery date | Each plan read becomes a record with a status (OF generated? cut? weighed?) | Dashboard 🔴 late / 🟡 at risk / 🟢 on time |
 | Alerts and follow-ups depend on **someone remembering** | Automated flows send email/Teams messages | What used to depend on memory now happens on its own, with a record (ISO 9001 / IATF) |
 
-```mermaid
-%%{init: {'theme':'base','themeVariables':{'primaryColor':'#1f6feb','primaryTextColor':'#ffffff','primaryBorderColor':'#ffffff','lineColor':'#d4a373','secondaryColor':'#8957e5','tertiaryColor':'#2ea043','fontSize':'15px','cScale0':'#1f6feb','cScale1':'#8957e5','cScale2':'#2ea043','cScale3':'#db2777','cScale4':'#0ea5a5','cScale5':'#f59e0b','cScale6':'#ef4444','cScale7':'#64748b','cScaleLabel0':'#fff','cScaleLabel1':'#fff','cScaleLabel2':'#fff','cScaleLabel3':'#fff','cScaleLabel4':'#fff','cScaleLabel5':'#fff','cScaleLabel6':'#fff','cScaleLabel7':'#fff'}}}%%
-mindmap
-  root((Cutting plan RPA))
-    Input
-      Cutting plan PDF
-      Outlook email
-    Reading
-      Extract text from the PDF
-      All plan fields
-      Spreadsheet of plans read
-    RPA in the ERP
-      Open the OF screen
-      Fill in fields
-      Read the OF number
-    Alerts
-      Daily deadline email
-      Human review
-    Visibility
-      Status dashboard
-      Power BI
-```
+<p align="center">
+  <img src="docs/img/mm_README_1.svg" alt="Diagram 1"/>
+</p>
 
 ---
 
@@ -102,29 +83,9 @@ mindmap
 
 ## 🤖 How the robot reads the plan
 
-```mermaid
-%%{init: {'theme':'base','themeVariables':{'primaryColor':'#1f6feb','primaryTextColor':'#ffffff','primaryBorderColor':'#ffffff','lineColor':'#d4a373','secondaryColor':'#8957e5','tertiaryColor':'#2ea043','fontSize':'15px','cScale0':'#1f6feb','cScale1':'#8957e5','cScale2':'#2ea043','cScale3':'#db2777','cScale4':'#0ea5a5','cScale5':'#f59e0b','cScale6':'#ef4444','cScale7':'#64748b','cScaleLabel0':'#fff','cScaleLabel1':'#fff','cScaleLabel2':'#fff','cScaleLabel3':'#fff','cScaleLabel4':'#fff','cScaleLabel5':'#fff','cScaleLabel6':'#fff','cScaleLabel7':'#fff'}}}%%
-flowchart LR
-    A[📂 PDF in the<br/>input folder] --> B[📄 Extract text<br/>from PDF]
-    B --> C[⚙️ PowerShell script<br/>search rules]
-    C --> D[📊 planos_lidos.csv<br/>one row per cut]
-    D -. next .-> E[🖱️ RPA fills in<br/>the OF screen]
-    E -. next .-> F[📧 Notice for<br/>review]
-    classDef cor0 fill:#1f6feb,stroke:#ffffff,stroke-width:1.5px,color:#ffffff
-    classDef cor1 fill:#8957e5,stroke:#ffffff,stroke-width:1.5px,color:#ffffff
-    classDef cor2 fill:#2ea043,stroke:#ffffff,stroke-width:1.5px,color:#ffffff
-    classDef cor3 fill:#db2777,stroke:#ffffff,stroke-width:1.5px,color:#ffffff
-    classDef cor4 fill:#0ea5a5,stroke:#ffffff,stroke-width:1.5px,color:#ffffff
-    classDef cor5 fill:#f59e0b,stroke:#ffffff,stroke-width:1.5px,color:#ffffff
-    classDef cor6 fill:#ef4444,stroke:#ffffff,stroke-width:1.5px,color:#ffffff
-    classDef cor7 fill:#64748b,stroke:#ffffff,stroke-width:1.5px,color:#ffffff
-    class A cor0
-    class B cor1
-    class C cor2
-    class D cor3
-    class E cor4
-    class F cor5
-```
+<p align="center">
+  <img src="docs/img/mm_README_2.svg" alt="Diagram 2"/>
+</p>
 
 1. The PDF is turned into text and the line breaks are joined.
 2. **Regular expressions** find each piece of information by its neighboring label (e.g. the lot
@@ -152,44 +113,9 @@ flowchart LR
 
 ## 🏗️ Planned architecture
 
-```mermaid
-%%{init: {'theme':'base','themeVariables':{'primaryColor':'#1f6feb','primaryTextColor':'#ffffff','primaryBorderColor':'#ffffff','lineColor':'#d4a373','secondaryColor':'#8957e5','tertiaryColor':'#2ea043','fontSize':'15px','cScale0':'#1f6feb','cScale1':'#8957e5','cScale2':'#2ea043','cScale3':'#db2777','cScale4':'#0ea5a5','cScale5':'#f59e0b','cScale6':'#ef4444','cScale7':'#64748b','cScaleLabel0':'#fff','cScaleLabel1':'#fff','cScaleLabel2':'#fff','cScaleLabel3':'#fff','cScaleLabel4':'#fff','cScaleLabel5':'#fff','cScaleLabel6':'#fff','cScaleLabel7':'#fff'}}}%%
-flowchart TB
-    subgraph Input
-        E1[📧 Plan by email]
-        E2[📂 Plans folder]
-    end
-    subgraph Robot[Power Automate Desktop]
-        R1[Read PDF] --> R2[Extract fields]
-        R2 --> R3[RPA on the ERP OF screen]
-    end
-    subgraph Output
-        S1[📊 Spreadsheet / database of plans]
-        S2[📧 Summary for review]
-        S3[📈 Status × delivery dashboard]
-    end
-    E1 --> R1
-    E2 --> R1
-    R2 --> S1
-    R3 --> S2
-    S1 --> S3
-    classDef cor0 fill:#1f6feb,stroke:#ffffff,stroke-width:1.5px,color:#ffffff
-    classDef cor1 fill:#8957e5,stroke:#ffffff,stroke-width:1.5px,color:#ffffff
-    classDef cor2 fill:#2ea043,stroke:#ffffff,stroke-width:1.5px,color:#ffffff
-    classDef cor3 fill:#db2777,stroke:#ffffff,stroke-width:1.5px,color:#ffffff
-    classDef cor4 fill:#0ea5a5,stroke:#ffffff,stroke-width:1.5px,color:#ffffff
-    classDef cor5 fill:#f59e0b,stroke:#ffffff,stroke-width:1.5px,color:#ffffff
-    classDef cor6 fill:#ef4444,stroke:#ffffff,stroke-width:1.5px,color:#ffffff
-    classDef cor7 fill:#64748b,stroke:#ffffff,stroke-width:1.5px,color:#ffffff
-    class E1 cor0
-    class E2 cor1
-    class R1 cor2
-    class R2 cor3
-    class R3 cor4
-    class S1 cor5
-    class S2 cor6
-    class S3 cor7
-```
+<p align="center">
+  <img src="docs/img/mm_README_3.svg" alt="Diagram 3"/>
+</p>
 
 | Layer | Plan |
 |---|---|

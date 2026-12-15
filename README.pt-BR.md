@@ -49,28 +49,9 @@ digitam no ERP para gerar a ordem de fabricação sozinhos.**
 | Ninguém vê de uma vez **o status de cada plano** × data de entrega | Cada plano lido vira registro com status (gerou OF? cortou? pesou?) | Painel 🔴 atrasado / 🟡 em risco / 🟢 em dia |
 | Avisos e cobranças dependem de **alguém lembrar** | Fluxos automáticos mandam e-mail/Teams | O que dependia de memória passa a acontecer sozinho, com registro (ISO 9001 / IATF) |
 
-```mermaid
-%%{init: {'theme':'base','themeVariables':{'primaryColor':'#1f6feb','primaryTextColor':'#ffffff','primaryBorderColor':'#ffffff','lineColor':'#d4a373','secondaryColor':'#8957e5','tertiaryColor':'#2ea043','fontSize':'15px','cScale0':'#1f6feb','cScale1':'#8957e5','cScale2':'#2ea043','cScale3':'#db2777','cScale4':'#0ea5a5','cScale5':'#f59e0b','cScale6':'#ef4444','cScale7':'#64748b','cScaleLabel0':'#fff','cScaleLabel1':'#fff','cScaleLabel2':'#fff','cScaleLabel3':'#fff','cScaleLabel4':'#fff','cScaleLabel5':'#fff','cScaleLabel6':'#fff','cScaleLabel7':'#fff'}}}%%
-mindmap
-  root((RPA do plano de corte))
-    Entrada
-      Plano de corte em PDF
-      E-mail do Outlook
-    Leitura
-      Extrair texto do PDF
-      Todos os campos do plano
-      Planilha dos planos lidos
-    RPA no ERP
-      Abrir a tela de OF
-      Preencher campos
-      Ler o número da OF
-    Avisos
-      E-mail diário de prazos
-      Conferência humana
-    Visão
-      Painel de status
-      Power BI
-```
+<p align="center">
+  <img src="docs/img/mm_README_pt-BR_1.svg" alt="Diagrama 1"/>
+</p>
 
 ---
 
@@ -102,29 +83,9 @@ mindmap
 
 ## 🤖 Como o robô lê o plano
 
-```mermaid
-%%{init: {'theme':'base','themeVariables':{'primaryColor':'#1f6feb','primaryTextColor':'#ffffff','primaryBorderColor':'#ffffff','lineColor':'#d4a373','secondaryColor':'#8957e5','tertiaryColor':'#2ea043','fontSize':'15px','cScale0':'#1f6feb','cScale1':'#8957e5','cScale2':'#2ea043','cScale3':'#db2777','cScale4':'#0ea5a5','cScale5':'#f59e0b','cScale6':'#ef4444','cScale7':'#64748b','cScaleLabel0':'#fff','cScaleLabel1':'#fff','cScaleLabel2':'#fff','cScaleLabel3':'#fff','cScaleLabel4':'#fff','cScaleLabel5':'#fff','cScaleLabel6':'#fff','cScaleLabel7':'#fff'}}}%%
-flowchart LR
-    A[📂 PDF na pasta<br/>entrada] --> B[📄 Extrair texto<br/>de PDF]
-    B --> C[⚙️ Script PowerShell<br/>regras de busca]
-    C --> D[📊 planos_lidos.csv<br/>uma linha por corte]
-    D -. próximo .-> E[🖱️ RPA preenche<br/>a tela de OF]
-    E -. próximo .-> F[📧 Aviso para<br/>conferência]
-    classDef cor0 fill:#1f6feb,stroke:#ffffff,stroke-width:1.5px,color:#ffffff
-    classDef cor1 fill:#8957e5,stroke:#ffffff,stroke-width:1.5px,color:#ffffff
-    classDef cor2 fill:#2ea043,stroke:#ffffff,stroke-width:1.5px,color:#ffffff
-    classDef cor3 fill:#db2777,stroke:#ffffff,stroke-width:1.5px,color:#ffffff
-    classDef cor4 fill:#0ea5a5,stroke:#ffffff,stroke-width:1.5px,color:#ffffff
-    classDef cor5 fill:#f59e0b,stroke:#ffffff,stroke-width:1.5px,color:#ffffff
-    classDef cor6 fill:#ef4444,stroke:#ffffff,stroke-width:1.5px,color:#ffffff
-    classDef cor7 fill:#64748b,stroke:#ffffff,stroke-width:1.5px,color:#ffffff
-    class A cor0
-    class B cor1
-    class C cor2
-    class D cor3
-    class E cor4
-    class F cor5
-```
+<p align="center">
+  <img src="docs/img/mm_README_pt-BR_2.svg" alt="Diagrama 2"/>
+</p>
 
 1. O PDF é transformado em texto e as quebras de linha são juntadas.
 2. **Expressões regulares** acham cada informação pelo rótulo vizinho (ex.: o lote vem logo depois
@@ -152,44 +113,9 @@ flowchart LR
 
 ## 🏗️ Arquitetura planejada
 
-```mermaid
-%%{init: {'theme':'base','themeVariables':{'primaryColor':'#1f6feb','primaryTextColor':'#ffffff','primaryBorderColor':'#ffffff','lineColor':'#d4a373','secondaryColor':'#8957e5','tertiaryColor':'#2ea043','fontSize':'15px','cScale0':'#1f6feb','cScale1':'#8957e5','cScale2':'#2ea043','cScale3':'#db2777','cScale4':'#0ea5a5','cScale5':'#f59e0b','cScale6':'#ef4444','cScale7':'#64748b','cScaleLabel0':'#fff','cScaleLabel1':'#fff','cScaleLabel2':'#fff','cScaleLabel3':'#fff','cScaleLabel4':'#fff','cScaleLabel5':'#fff','cScaleLabel6':'#fff','cScaleLabel7':'#fff'}}}%%
-flowchart TB
-    subgraph Entrada
-        E1[📧 Plano por e-mail]
-        E2[📂 Pasta de planos]
-    end
-    subgraph Robô[Power Automate Desktop]
-        R1[Ler PDF] --> R2[Extrair campos]
-        R2 --> R3[RPA na tela de OF do ERP]
-    end
-    subgraph Saída
-        S1[📊 Planilha / banco dos planos]
-        S2[📧 Resumo para conferência]
-        S3[📈 Painel de status × entrega]
-    end
-    E1 --> R1
-    E2 --> R1
-    R2 --> S1
-    R3 --> S2
-    S1 --> S3
-    classDef cor0 fill:#1f6feb,stroke:#ffffff,stroke-width:1.5px,color:#ffffff
-    classDef cor1 fill:#8957e5,stroke:#ffffff,stroke-width:1.5px,color:#ffffff
-    classDef cor2 fill:#2ea043,stroke:#ffffff,stroke-width:1.5px,color:#ffffff
-    classDef cor3 fill:#db2777,stroke:#ffffff,stroke-width:1.5px,color:#ffffff
-    classDef cor4 fill:#0ea5a5,stroke:#ffffff,stroke-width:1.5px,color:#ffffff
-    classDef cor5 fill:#f59e0b,stroke:#ffffff,stroke-width:1.5px,color:#ffffff
-    classDef cor6 fill:#ef4444,stroke:#ffffff,stroke-width:1.5px,color:#ffffff
-    classDef cor7 fill:#64748b,stroke:#ffffff,stroke-width:1.5px,color:#ffffff
-    class E1 cor0
-    class E2 cor1
-    class R1 cor2
-    class R2 cor3
-    class R3 cor4
-    class S1 cor5
-    class S2 cor6
-    class S3 cor7
-```
+<p align="center">
+  <img src="docs/img/mm_README_pt-BR_3.svg" alt="Diagrama 3"/>
+</p>
 
 | Camada | Plano |
 |---|---|
